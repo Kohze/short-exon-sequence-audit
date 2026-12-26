@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{fontspec,amsmath,graphicx,booktabs,xcolor}
+\usepackage[super,sort&compress]{natbib}
+\usepackage{titlesec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\definecolor{navy}{HTML}{142E40}
+\definecolor{ocean}{HTML}{006B66}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.05}
+\titleformat{\section}{\sffamily\color{navy}\bfseries\large}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\color{ocean}\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\paper}[1]{{\sffamily\bfseries\color{navy}\fontsize{21}{24}\selectfont\raggedright #1\par}\vspace{5pt}
+{\sffamily\bfseries Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}}\par
+{\sffamily\small\textsuperscript{1}Vaionex Corporation\qquad \textsuperscript{2}Cornell University\\Correspondence\quad robin@vaionex.com}\par\vspace{3pt}
+{\color{ocean}\hrule height 1pt}\vspace{7pt}}
+\newcommand{\keywords}[1]{{\small\sffamily\textbf{Keywords}\quad #1\par}}
+\newcommand{\fig}[3]{\par\smallskip\includegraphics[width=\linewidth]{figure#1.pdf}\par\nobreak
+{\small\textbf{Figure #1. #2} #3\par}\vspace{4pt}}
+\newcommand{\panel}[1]{\textbf{\sffamily #1}}
+\newcommand{\tbl}[2]{{\small\textbf{Table #1. #2}\par}}
+\newcommand{\refs}{\clearpage\begingroup\normalsize\interlinepenalty=10000\setlength{\bibsep}{6pt}\input{references.tex}\endgroup}
+\begin{document}
+\paper{Short-exon calls in mouse cortex diverge from the sequence of the original reads}
+\section{Abstract}
+An exon missed during transcript reconstruction lowers estimated inclusion. The reverse discrepancy raises it. We compared splice paths in a mouse visual cortex atlas with the original Nanopore reads, retaining unresolved observations in the denominator. For exons of 9--40 nucleotides, the sequence favoured skipping in 496 of 4,234 resolved atlas inclusions and inclusion in 238 of 2,950 resolved skips. No such discrepancy occurred among 15,674 resolved calls for exons of 60--90 nucleotides. For 17 of 58 short events with at least 20 observations, no assignment of unresolved reads could restore the atlas fraction under our sequence rule. Four retained this property after additional exact-match, uniqueness and overlap restrictions. At \emph{Psap}, 50 of 188 atlas skips contained the exact nine-base exon and both flanks within the anchored interval. Ten additional skips contained the six-base form of the exon, raising the exact count for either insertion to 60 of 188 (31.9\%). In eight of nine separate short-read runs, the nine-base inclusion sequence occurred more often in the first two million R1 reads than either inclusion junction was counted in the complete run matrix. In four runs even the number of distinct matching sequences exceeded the maximum processed depth across the exon. The bounds apply to selected reads and do not estimate tissue inclusion.
+
+\keywords{Nanopore, exon inclusion, microexons, alternative splicing, mouse cortex, long reads, identification bounds}
+
+\section{Introduction}
+Neuronal microexons can alter protein interactions through the insertion of only a few amino acids.\cite{25525873} Their regulation depends in part on SRRM4 and associated factors,\cite{25838543,30388412} with links to neuronal activity and neurite development.\cite{27984743,28106138} A difference of nine bases can therefore change the biological interpretation of a long transcript. The difficulty of recognizing small exons in RNA sequence has motivated dedicated methods for both short and long reads.\cite{12799353,23571760,33482885,35895262,37843096}
+
+Long-read analysis can recover a missed exon by revisiting an alignment or evaluating a read against alternative transcript structures. IsoQuant addresses errors in splice structure, MisER targets small exons, and Longcell illustrates the effects of alignment on single-cell estimates.\cite{36593406,37843096,40683866} A different question arises once an atlas is in use. For a particular set of reads already counted as inclusion or skipping, how far can the reported proportion move if the sequence supports the opposite call for some reads and cannot resolve others?
+
+We address this question in mouse visual cortex using two tests of the same original reads. The first uses the sequence between flanking anchors. The second requires an uninterrupted match across the relevant junction or exon. We next search the original files without using the atlas to identify reads. Finally, we compare sequence evidence with processed junction counts in separate short-read studies.
+
+\clearpage
+\section{Results}
+\subsection{The original reads disagree in both directions}
+We revisited an atlas of brain isoforms\cite{38594596} using the first five million records from each of five Nanopore runs. Four visual cortex libraries contributed 24,551 distinct reads carrying a selected splice path. A read could cover more than one event. Of 28,518 read--event pairs, 8,684 involved a cassette of 9--40 nucleotides and 19,834 a cassette of 60--90 nucleotides. We compared the sequence between two flanking anchors with the two possible local paths (Fig.~1a).
+
+\fig{1}{Local agreement between atlas paths and base-called reads.}{\panel{a} Two anchors locate the interval. Each candidate contains 15 bases on either side of the variable segment. Lengths are schematic. \panel{b} Bars include unresolved observations. Counts at right give disagreements among resolved calls in each atlas class. \panel{c} Counts above zero indicate atlas inclusions for which the read favours skipping. Counts below zero indicate the reverse. Stem lengths scale with the square root of the labelled counts to show rare discrepancies. Counts are unadjusted for coverage.}
+
+For short exons, 11.7\% of resolved atlas inclusions favoured skipping and 8.1\% of resolved skips favoured inclusion. Both directions appeared in every run. For the 60--90 nucleotide controls, all 8,057 resolved inclusions and 7,617 resolved skips agreed. Another 1,922 reported inclusions and 2,238 reported skips in that band remained unresolved. Neither the distribution of genes nor the number of reads was matched between bands, so this contrast cannot establish a causal effect of length.
+
+For the short events, the two classes also differed in how often a decision was possible. We could resolve 87.3\% of reported inclusions and 77.0\% of skips. A comparison restricted to resolved reads would change both the numerator and the population being measured.
+
+\clearpage
+\subsection{The direction of a change can be known without resolving every read}
+Disagreement involved 708 distinct reads across 36 short-exon events in 27 genes. Twenty-six reads disagreed at two events each. Three genes contributed heavily. Of 496 disputed inclusions, 392 concerned 27-nucleotide exons, including 301 in \emph{Ncor1} and 86 in \emph{Mia2}. Nine-nucleotide exons accounted for 138 of 238 disputed skips. Even after excluding \emph{Ncor1}, \emph{Mia2} and \emph{Psap}, the corresponding counts were 109 of 2,850 resolved inclusions and 146 of 2,272 resolved skips.
+
+The first million records per run contributed 93 disputed inclusions and 46 disputed skips. The next four million contributed 403 and 192. At \emph{Ncor1}, the original bases favoured skipping in 54 of 144 resolved inclusions in the first window and 247 of 535 in the second. At \emph{Psap}, 21 of 31 and 70 of 114 resolved skips, respectively, favoured inclusion.
+
+To reduce confounding by gene identity, we restricted the comparison to 27 genes represented in both length bands. Among 3,930 resolved short observations, 209 from 11 genes disagreed and 97 also met the exact sequence criterion described below. All 2,241 resolved longer observations agreed. This narrower comparison still leaves differences in sequence, depth and junction geometry between events.
+
+We asked which differences would remain if all unresolved reads were assigned to bring each event as close as possible to the atlas value. Write $A$ for the number of atlas inclusions among $N$ observations. Let $I$ and $S$ count reads favouring inclusion and skipping under the sequence rule. With $U=N-I-S$ unresolved reads, inclusion can range from $I/N$ to $(I+U)/N$. The possible change in percentage points is therefore
+\[
+  100\left[\frac{I-A}{N},\ \frac{N-S-A}{N}\right].
+\]
+This is a simple application of worst-case bounds for a binary outcome with missing values.\cite{30698633} The lower endpoint puts every unresolved read in the skipping class. The upper endpoint puts every one in the inclusion class. If the interval excludes zero, keeping the atlas proportion would require reversing one or more resolved calls.
+
+\tbl{1}{Counts and bounds for selected short-exon events}
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Gene and event & nt & $N$ & $A$ & $I$ & $S$ & $U$ & Change (points)\\
+\midrule
+\emph{Ncor1} 136 &27&1,093&775&378&522&193&$-36.3$ to $-18.7$\\
+\emph{Mia2} 203 &27&477&128&53&375&49&$-15.7$ to $-5.5$\\
+\emph{Mia2} 204 &27&139&136&108&22&9&$-20.1$ to $-13.7$\\
+\emph{Macf1} 551 &9&48&44&8&28&12&$-75.0$ to $-50.0$\\
+\emph{Psap} 55 &9&188&0&91&54&43&$+48.4$ to $+71.3$\\
+\emph{Ptprd} 527 &9&70&10&48&9&13&$+54.3$ to $+72.9$\\
+\bottomrule
+\end{tabular*}\par}
+{\small Event numbers identify local paths in the source catalogue. An exon can enter more than one path. Endpoints describe uncertainty in assignment conditional on the resolved calls. They do not quantify sampling uncertainty.\par}
+
+At \emph{Ncor1}, the atlas recorded 775 inclusions. Even if every unresolved read included the exon, the maximum would be 571, leaving a deficit of 204. At \emph{Psap}, 91 reads favoured an inclusion absent from all 188 selected atlas paths. The directions at \emph{Ncor1}, \emph{Psap} and \emph{Ptprd} 527 held separately in all four libraries.
+
+Across all 121 observed short events, 14 intervals lay above zero and 13 below. At a minimum of 20 observations, these counts were seven and ten of 58 events. At a minimum of 50, six of 36 moved in each direction. All 230 longer events remained compatible with the original fraction.
+
+\clearpage
+\subsection{An exact sequence check narrows the set of events}
+An uninterrupted word spanning a skip junction provides evidence for skipping without a gapped alignment. We also searched for the entire exon with both flanks to support inclusion. We required the exact word and the edit score to favour the same path, leaving all other reads unresolved. This widens the range of possible inclusion fractions (Fig.~2).
+
+\fig{2}{Changes compatible with all assignments of unresolved reads.}{Each row is one of the 17 events with at least 20 observations and an interval excluding zero under the primary rule. \panel{a} The left panel uses the local edit score. \panel{b} The right panel additionally requires an exact match with 12 flanking bases per side. $N$ is unchanged. Orange denotes lower inclusion and green higher inclusion. Grey intervals include zero. A single point indicates coincident endpoints. Zero marks the atlas fraction. Diamonds identify the four events that also pass the joint restrictions in Table~2.}
+
+The exact rule retained three decreases and four increases. A separate requirement of at least eight edits between scores and at most three edits in the winning template retained 14 of the 17 directions. With a perfect match across the entire scored interval and the original margin, six remained. These choices probe sensitivity to sequence quality and to the length of sequence required for a call. The exact rule retained decreases at \emph{Macf1} 551, \emph{Mia2} 204 and \emph{Ncor1} 136, and increases at \emph{Nrcam} 180, \emph{Psap} 55 and \emph{Ptprd} 524 and 527.
+
+\clearpage
+\subsection{The same exon gives different results in two local paths}
+Two events enter the same 27-base \emph{Mia2} exon and share the outgoing junction. Event 203 approaches from an earlier exon. Event 204 uses a donor at the end of a nearer 72-base exon. The reads assigned to the two events were disjoint. The shared exon spans chr12:59,146,336--59,146,362 on GRCm38. Among resolved atlas inclusions, the sequence favoured skipping in 66 of 119 for event 203 (55.5\%) and 20 of 128 for event 204 (15.6\%). The ordering held in every library (Fig.~3b).
+
+\fig{3}{Context at \emph{Mia2} and exact support across the screen.}{\panel{a} Alternative incoming paths to the same exon, drawn schematically. Coordinates mark intron starts and the shared exon on chromosome 12. \panel{b} Each line connects two fractions from one library. Counts at right give disputed over resolved inclusions for each path. \panel{c} Segments show inclusion, skipping and unresolved reads for each atlas call. Totals appear at right. \panel{d} Across short events, the first column gives all disagreements and the others give the subsets with exact support at each flank length.}
+
+Even with a perfect match to the winning middle sequence, 24 of 41 inclusions for event 203 and eight of 50 for event 204 favoured skipping. Yet only event 204 retained a directional change under the additional exact-word requirement. The size of a discrepancy among the easiest reads to classify gives little guidance to the uncertainty remaining across the full set.
+
+\clearpage
+\subsection{Four changes survive joint restrictions on sequence and event structure}
+At a flank length of 12, the edit and exact-word rules both gave a decision for 8,351 observations across the two length bands and agreed on 8,350. The exception was an \emph{Ncor1} read with edit costs of 22 and 28 for inclusion and skipping. Its exact word favoured skipping. Treating it as unresolved left all 17 primary directions intact.
+
+An exact word supported 329 of the 496 disputed inclusions and 93 of the 238 disputed skips (Fig.~3d). Shortening the flanks to nine bases raised those counts to 350 and 101. Extending them to 15 reduced the counts to 287 and 87. All 422 supporting words at the intermediate length occurred in annotated RNA of the intended gene, with no exact match in a different annotated gene or in contiguous genomic DNA. Inclusion requires a longer uninterrupted match than skipping. The two confirmation fractions therefore have different detection probabilities.
+
+Both 36-base anchors were unique in the genome for 429 of 452 candidate events. Restricting the comparison to those events left 493 of 4,227 resolved short inclusions and 238 of 2,847 skips disputed. A read can also support multiple tests when different candidate exons share a skip junction. For instance, events 521 and 522 in \emph{Ptprd} differ by three bases but use the same direct join.
+
+We combined the unique-anchor and exact-word requirements with two exclusions. We removed every event sharing a skip junction in the catalogue and every read that contributed to more than one observed event. Of 37 short events still represented by at least 20 reads, four retained a direction. The smallest required decreases were 35.4 points for \emph{Macf1} 551 and 6.9 for \emph{Ncor1} 136. The smallest increases were 15.7 points for \emph{Nrcam} 180 and 26.6 for \emph{Psap} 55. The two nine-base exons in this set had opposite signs.
+
+\tbl{2}{Sensitivity of the four remaining events to individual libraries}
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Event & $N$ & $A$ & Exact $I$ & Exact $S$ & $U$ & Closest to zero (points)\\
+\midrule
+\emph{Macf1} 551 &48&44&4&21&23&$-25.0$\\
+\emph{Ncor1} 136 &1,093&775&171&393&529&$-3.5$\\
+\emph{Nrcam} 180 &51&2&10&7&34&$+2.8$\\
+\emph{Psap} 55 &188&0&50&24&114&$+22.2$\\
+\bottomrule
+\end{tabular*}\par}
+{\small Counts use all libraries after joint restrictions. The last column gives the endpoint nearest zero across four analyses omitting one library at a time. Each event also retained its direction in three individual libraries and was unresolved in the fourth.\par}
+
+\subsection{How many resolved calls would have to change?}
+Moving every unresolved read to the side most favourable to the atlas leaves an integer difference. At \emph{Macf1}, 44 of 48 atlas paths included the exon. Exact evidence for 21 skips allows at most 27 inclusions, so at least 17 resolved calls must be reversed to restore the atlas value. The corresponding minima were 75 for \emph{Ncor1}, eight for \emph{Nrcam} and 50 for \emph{Psap}. Each of the four directions survived omission of any one library. These counts quantify sensitivity to mistaken decisions among the resolved reads, a source of uncertainty absent from the intervals themselves.
+
+\clearpage
+\subsection{Searching original reads without an atlas filter}
+We screened all 25 million Nanopore records for the four remaining events and both \emph{Mia2} paths using only the two outer flanks for retrieval. We then applied the edit and exact sequence rules. For \emph{Psap}, 958 reads outside the selected set supported inclusion and 298 supported skipping. Inclusion matches outnumbered skips in each of the five runs. These records were absent by identifier from the corresponding AllInfo files. They support both paths without relying on selection by the deposited chains.
+
+\fig{4}{Sequence evidence for the nine-base exon in \emph{Psap}.}{\panel{a} Nanopore observations retrieved outside the original event sets. Bars show inclusion (green) and skipping (purple) among decisions. Columns also report unresolved candidates. \panel{b} The inclusion word contains the complete exon (green). The skip word spans the direct junction. Both are 33 bases long. \panel{c} Paired bars count exact matches in two million R1 records per run. At right are the two inclusion edges and the skip edge from the full recount3 matrix of each run. Horizontal rules separate projects. Zeros are observed counts.}
+
+Outside the selected set, skipping predominated among exact decisions for \emph{Macf1} and \emph{Ncor1}, whereas inclusion predominated for \emph{Nrcam}. At \emph{Mia2}, only 66 of 524 decisions favoured inclusion on path 203, compared with 100 of 138 on path 204. The difference is visible without requiring a first-junction call. These are counts of reads, including possible repeat observations of a molecule.
+
+\clearpage
+\subsection{The short-read matrices contain few inclusion counts at \emph{Psap}}
+We looked for both inclusion junctions and the competing skip junction in each of 108 short-read runs from six other mouse projects in recount3.\cite{34844637} These include perturbations of neuronal splicing factors, cell-type comparisons and a mouse model of impaired RNA surveillance.\cite{25838543,30638744,27223325,27565344,31451803,28948974} All three occurred in the same run in 100 cases each for \emph{Ncor1} and \emph{Nrcam} 180, 86 for \emph{Mia2} 203, 63 for \emph{Mia2} 204, 29 for \emph{Psap} and two for \emph{Macf1}. None met this criterion for \emph{Ptprd} 527.
+
+The \emph{Psap} result merits caution. Across runs, the two inclusion edges accumulated 111 and 205 counts against 50,746 skips. This marked imbalance contrasts with frequent inclusion among selected long reads. The short-read data support the existence of the individual edges. Differences in biological material, alignment and selection prevent a direct comparison of proportions. No pair of separate counts proves that both junctions occurred on one molecule.
+
+\subsection{Direct short-read evidence changes the interpretation of \emph{Psap}}
+The contrast between studies could reflect different tissues or a difference in how the exon is counted. We therefore compared original sequence and processed counts from the same accessions. For nine selected runs, we searched the first two million R1 records for a 33-base sequence containing the nine-base exon and both flanks. In eight runs this prefix alone contained more matching reads than the entire run had counts for either inclusion edge (Fig.~4c). The remaining prefix, SRR5991068, contained no qualifying inclusion or skip match. Both inclusion edges in its matrix had zero counts.
+
+The result was particularly clear in SRR9623793. Among the first two million R1 reads, 53 matched the inclusion sequence, representing 35 distinct read sequences and 31 positions of the word along the read. The full matrix recorded zero and five counts for the two inclusion edges and 3,466 skips. Re-reading the original sparse text matrices by row and column reproduced all 27 entries in Fig.~4c.
+
+\tbl{3}{Exact short-read evidence and full-run counts across the same nine runs}
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{R1 prefixes} & \multicolumn{3}{c}{Full matrices}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Event & Include & Skip & Equal skip & Left & Right & Skip\\
+\midrule
+\emph{Psap} 55 &215&110&99&13&20&12,263\\
+\emph{Ncor1} 136 &2&5&5&1,243&628&426\\
+\emph{Nrcam} 180 &15&4&3&313&383&631\\
+\emph{Macf1} 551 &1&21&17&0&1&1,284\\
+\emph{Mia2} 203 &0&11&5&41&54&688\\
+\emph{Mia2} 204 &0&1&0&19&54&104\\
+\bottomrule
+\end{tabular*}\par}
+{\small Include requires the complete exon plus 12 bases per flank. Skip requires 12 bases per flank. Equal skip extends that word to match the inclusion length. Left and right denote the two inclusion edges in transcript order. The \emph{Mia2} paths reuse their outgoing edge. Rows cannot be summed as independent events.\par}
+
+Only \emph{Psap} exceeded both corresponding inclusion edges in any run. The two-million-read prefixes capture a small part of each library and long exact sequences are hard to recover. Absence of a match in these prefixes is weak evidence against an annotated exon.
+
+\clearpage
+\subsection{A third path explains ten unresolved \emph{Psap} reads}
+Prosaposin transcripts can carry zero, six or nine bases of exon 8.\cite{15743835} The nine- and six-base forms differ by a single CAG. A perfect match to the six-base form costs three edits against nine and six against zero. The resulting margin of three falls below the five edits needed for a decision. We used exact sequence inside the anchored interval to distinguish them (Fig.~5). All 50 exact nine-base calls survived. Ten of the 43 unresolved reads carried the six-base form. Together, 60 of 188 atlas skips (31.9\%) had an exact insertion, with at least one in each library. Another 24 had the exact direct join. Assigning the 104 remaining reads in turn to each extreme bounds the nine-base fraction at 26.6--81.9\% and either insertion at 31.9--87.2\%.
+
+\fig{5}{An exact third sequence and a discrepancy visible in base coverage.}{\panel{a} The inserted bases and adjacent sequence in selected Nanopore reads. Dashes mark omitted bases. \panel{b} Rows give the original two-template decision. Columns classify the same reads by sequence between the anchors. Other denotes no exact match. \panel{c} Points show counts in two million R1 reads, before and after collapsing identical full sequences, and maximum recount3 depth across the nine bases. The table gives raw counts for all three paths, other inserts and maximum depth. Rules separate projects.}
+
+Without an atlas or outer-anchor filter, exact 12-base flanks in the 25 million Nanopore records enclosed 1,145 nine-base inserts, 240 six-base inserts, 367 direct joins and 306 other sequences. All five runs contained both inserts. These counts overlap the preceding searches.
+
+In the nine R1 prefixes we found 215 nine-base inserts, 55 six-base inserts, 110 direct joins and one other sequence. The six-base entry junction had one count across these nine matrices. In all four GSE133291 runs, even distinct nine-base matches in the prefix outnumbered the maximum depth anywhere in exon 8 in the full processed run. This inequality held in none of the other five runs. Counts for both neighbouring junctions exceeded their prefix matches in every run. The discrepancy in GSE133291 thus extends to coverage as well as the final junction table. Neither summary identifies the processing step responsible.
+
+\clearpage
+\section{Discussion}
+A discrepancy between a transcript model and a read matters differently depending on the question. To document an alternative transcript, a small number of convincing molecules can suffice. To change an estimated proportion, even a large number of discordant reads may be insufficient if many other assignments remain uncertain. For \emph{Mia2}, the event with more disagreement among resolved inclusions was precisely the one for which an exact-match restriction made the direction uncertain.
+
+\subsection{What the sequence contributes}
+Long-read benchmarks and quality-control frameworks have documented the dependence of transcript calls on analysis choices.\cite{38849569,29440222,38509328} Existing work on small exons offers direct remedies during reconstruction.\cite{37843096,40683866} Our contribution is a way to ask a narrower question of an existing atlas. Given its own selected reads, does a local comparison make the reported fraction impossible under every assignment of the remaining reads? The extremes are easy to calculate and can also be reported when they leave the question open. In this analysis 41 of the 58 better-covered events remained open under the primary rule.
+
+The three prosaposin forms are known.\cite{9266755,15469878,15743835} The distinction here is between evidence against a direct join and evidence for the entire nine-base exon. A binary comparison cannot reliably separate the two inserts. Of the 91 reads originally favouring inclusion, 89 scored better against nine bases than against six, one tied and one favoured six. Only 50 had the exact anchored nine-base sequence. The two insertion templates differ by three edits, so a five-edit margin between them is impossible. The whole-read search found one additional nine-base and two additional six-base matches outside this stricter set. The opposite result for \emph{Macf1} argues against a uniform upward adjustment to short-exon inclusion.
+
+In the short-read comparison, 215 inclusion matches remained after a base-quality requirement. Collapsing identical complete R1 sequences within runs left 150 distinct run--sequence combinations. The 215 inclusion matches exceeded both the 110 matches to the shorter skip word and the 99 to its length-matched counterpart. Sequence length alone therefore cannot account for this contrast. A conclusion that inclusion is negligible, drawn from the 13 and 20 inclusion-edge counts against 12,263 skips in the corresponding matrices, would be difficult to reconcile with these reads.
+
+\subsection{Consequences for interpreting distant splice choices}
+Long reads can connect distant splice choices to each other and to the start of transcription.\cite{25985263,29598823} Cell barcodes and allelic information can further subdivide that evidence.\cite{30320766,35256815,41219345} These subdivisions rapidly reduce the number of informative observations. At \emph{Mia2} 203, 367 resolved observations also distinguished the first-junction paths used in our companion analysis. They came from 348 cells. No cell showed variation in both first junction and cassette state under either classification. These data cannot establish a relationship within a cell between initiation and exon recognition.
+
+An analysis that uses only reads carrying an identifiable first junction therefore answers a different question from the one asked here. In the later file window, for example, 45 of 84 atlas inclusions on first-junction paths at event 203 favoured skipping. That subset is part of the present evidence. The denominator here includes reads without a first-junction call, because neither local template requires one.
+
+Local context can also matter biologically. Cell type and activity influence microexon use in synaptic genes, including \emph{Ptprd}.\cite{38388459,41950098} At this locus our catalogue includes several nearby paths, some sharing a skip junction. Those paths require explicit disambiguation before making a functional assignment to a numbered event.
+
+Local repeats, truncated molecules and alternative paths can change which reads enter the two \emph{Mia2} comparisons. A single quality flag attached to their shared exon would hide the difference between them.
+
+\clearpage
+\section{Methods}
+\subsection{Catalogue and read selection}
+We used the published visual cortex data of Joglekar and colleagues,\cite{38594596} including postnatal day 28 libraries M1 and M2 and day 56 libraries M8 and M9. The two M9 runs, one enriched for large fragments, were treated as one library. We used the first 5,000,000 decompressed FASTQ records from each run in archive order. We checked separate SHA-256 digests for the first million and the next four million. These windows measure consistency along the files. Neither represents a random sample or an independent biological replicate.
+
+Our starting catalogue comprised 1,227 local cassette events in 550 genes with alternative first-junction paths. It was constructed on GRCm38 with GENCODE M21 annotation.\cite{33270111} We considered annotated internal exons downstream of the shared acceptor of each first-junction pair. An inclusion path required consecutive flanking introns and the competing skip path a direct join between the outer sites. The annotation had to support both local alternatives at the gene level. It did not have to document all combinations with the two first junctions. This local definition follows the principle of comparing linked splice choices within a gene.\cite{26829591,29229983} We retained 452 templates with cassette lengths of 9--40 or 60--90 bases and flanking introns each at least 51 bases long. The bands define a comparison within this catalogue. The shorter band extends beyond conventional microexon definitions.
+
+We linked reads to the published AllInfo intron chains by identifier and library. Throughout, the atlas fraction means the fraction we reconstructed from those chains for the selected reads. The original authors need not have reported that fraction or tested the event. A chain had to contain the direct skip junction or the exact adjacent pair. Of 351 observed events in 230 genes, 121 were short events in 83 genes. No library, cell barcode, unique molecular identifier and event combination recurred.\cite{22101854} A single read could still contribute to several events. We kept these observations for the primary event-specific analysis and tested their removal separately. We pooled counts across libraries to describe the selected material. We made no comparison between ages.
+
+\subsection{Read sequence comparison}
+For each event, we extracted 51 genomic bases at each outer exon boundary in increasing genomic coordinate order, regardless of gene strand. The outer 36 bases formed the anchors. The inner 15 bases on each side surrounded the complete candidate exon or were directly concatenated. We searched each base-called read in both orientations. Semi-global Levenshtein alignment allowed a free read prefix and located the left anchor by its best endpoint. Reversing the read and right anchor applied the same rule from the other end.
+
+Each anchor could incur at most five edits. Equally good endpoints could span at most three positions. We selected the middle endpoint in sorted order, taking the higher of two central entries. The intervening segment had to contain at least 18 and at most $45+L$ bases for an exon of length $L$. A read with no eligible orientation or with two eligible orientations remained unresolved.
+
+\clearpage
+\subsection{Scoring and sequence specificity}
+We compared the intervening segment end to end with each candidate. Insertions, deletions and substitutions cost one each. We subtracted the inclusion cost from the skip cost. Values of at least five favoured inclusion and values of at most $-5$ favoured skipping. All other observations remained unresolved. For a second analysis we required an absolute difference of at least eight and a smaller cost of at most three. For a third, we retained the primary margin and required a smaller cost of zero. Reads failing these restrictions contributed to the unresolved class. The thresholds are operational choices. They carry no probability interpretation.
+
+The exact-word search used the complete read on both strands, independently of the anchor endpoints. A skip word contained the last $k$ bases upstream and first $k$ bases downstream. An inclusion word inserted the complete candidate exon at this join. We used $k=12$ and varied it to nine and 15. Only a unique choice of path agreeing with the edit rule counted as resolved in the joint analysis. We checked both strands of the primary GRCm38 assembly for contiguous matches and the GENCODE M21 transcript set for gene specificity. Different transcripts of the same gene could match a word.
+
+For the joint restrictions we checked both anchors for a single exact genomic placement apiece. We excluded events sharing a skip junction across the entire starting catalogue and reads contributing multiple events in either length band. We applied the 20-observation threshold after these exclusions and before separating exact matches from unresolved reads. We held the resulting event list fixed when omitting individual libraries.
+
+\subsection{Sequence-first retrieval}
+We split each 36-base outer anchor into three non-overlapping 12-base words. To enter the screen a read needed at least one exact word from each anchor on either strand. Only the subsequent anchor alignment required a consistent orientation and spacing. We identified 12,863 candidate read--event pairs from 12,372 distinct identifiers. We scored them before joining their identifiers to the original event set. The search was targeted to six events selected after the primary analysis. It provides a check on ascertainment using the same files and does not constitute a replication cohort.
+
+We checked the read identifiers of candidates with valid anchors against the original four AllInfo archives. A read could be absent from the file, present with a different chain, or present with the tested path. The sequence-first filter recovered 49 of the 50 selected exact \emph{Psap} inclusions. Missing identifiers do not indicate why a record was omitted during processing. These additional reads may include multiple copies of a molecule. They never enter the primary bounds.
+
+\subsection{Three-path check at \emph{Psap}}
+We repeated the comparison for the 188 selected reads using CAGGATCAG, GATCAG and the direct join. We required the exact sequence with 12 bases on each side inside the oriented, anchor-delimited interval. We also searched all 25 million Nanopore records and the nine R1 prefixes in both orientations for the two exact 12-base flanks, accepting the first downstream match with a gap of 0--30 bases. We counted a read once per sequence class. The Q20 requirement applied only to R1. The 30-base word containing GATCAG had no contiguous genomic or M21 transcript match. Its entry intron ends at 60297539. Both inserts share the exit edge, which cannot identify the nine-base form by itself. For the two neighbouring junctions we required 16 upstream and 17 downstream bases at mm10 chromosome 10 introns 60295109--60295945 and 60299230--60299463. We took the maximum of the nine recount3 ALL coverage values at 60297537--60297545 (one-based inclusive) for each run. These exploratory checks reuse the same data.
+
+\clearpage
+\subsection{Short-read comparison and limits of inference}
+We extracted strand-specific intron counts from recount3 for GSE103314, GSE133291, GSE69709, GSE76198, SRP053440 and SRP107560.\cite{34844637} We required positive counts for all three edges in one run. Spliced alignment and junction filters influence detection even in short reads.\cite{24185836,23104886,30418570} These projects provide a check for the occurrence of junctions in other data, without a matched estimate of inclusion in the four original libraries.
+
+\subsection{Comparing original and processed short reads}
+We selected the four PV-labelled runs of GSE133291 after observing their high skip counts, the first three wild-type cortex samples in GSE69709, an Emx1-Cre control from GSE103314 and a control from SRP053440. Selection favoured high coverage of the skip junction at \emph{Psap}. Run identifiers are given in Fig.~4c. We checked equal-sized prefixes in archive order, irrespective of how many matches each yielded. R1 lengths were 100, 101 or 125 bases depending on the study.
+
+We searched both orientations for uninterrupted words, retaining a read once per event and word type if every matched base had a Phred score of at least 20. The skip comparison used either 24 bases or $24+L$ bases divided as evenly as possible across the junction, with the extra base on the higher-coordinate side for odd lengths. We counted distinct full R1 sequences within runs and distinct offsets of the inclusion word. Neither operation constitutes molecular deduplication.
+
+We aligned matrix columns to external run identifiers using the recount3 rail identifier. For the \emph{Psap} check we separately enumerated one-based rows and columns in the original Matrix Market files, locating introns by coordinates and strand. Exact matches and processed counts have different inclusion criteria. A count comparison provides no read-level correspondence to a particular alignment, since a junction matrix has no read identifiers.
+
+\subsection{Sources of disagreement}
+Reverse transcription can generate artificial splice-like sequences,\cite{16457984,18478540} and sequence context influences Nanopore base-calling accuracy.\cite{34597327} Long-read alignment, a second pass over splice junctions and correction of transcript sequences can each change the reported path.\cite{29750242,31842925,33648554,29912287} Correction also changes how much of the original error pattern is retained.\cite{31232449,33397972} Our two measurements were a deposited chain and a comparison with the base-called read. We did not isolate the stage at which a discrepancy arose. For a given event, the two long-read checks reuse the same base calls and candidate paths. Single-cell processing introduces further choices in assignment and quantification.\cite{42441075} Other local structures and systematic base-calling errors remain possible. Estimating absolute accuracy would require known inputs, for example synthetic spliced standards or independently calibrated simulations.\cite{27502218,32520350}
+
+\section{Data availability and related work}
+The source package contains event coordinates, local templates, record identifiers, archive locations, checksums, scores and reconstruction scripts. Our companion study, \emph{Testing first-exon and cassette coupling against original read sequences in mouse cortex}, uses the same catalogue, read windows and local comparison for first-junction analyses, including a subset of \emph{Mia2} 203. The present analysis reuses that material to bound changes across events and assess exact sequence support. The overlapping observations provide no independent replication.
+
+\subsection{AI assistance}
+OpenAI Codex assisted with analysis design, code implementation, literature review, interpretation, figure preparation and manuscript drafting.
+
+\refs
+\end{document}
