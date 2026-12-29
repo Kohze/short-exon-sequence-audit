@@ -14,3 +14,11 @@ Install Python 3, XeLaTeX, Times New Roman and Arial. Run the following commands
 The build writes article.pdf in this directory.
 
 The deposited edition has 16 pages. Rebuilding can change PDF metadata and file checksums. The release includes the deposited PDF.
+
+## AI disclosure
+
+OpenAI Codex assisted with analysis design, code implementation, literature review, interpretation, figure preparation and manuscript drafting.
+
+## Supporting materials
+
+The linked GitHub ZIP contains the manuscript, figures and PDF build script. Read-level scores and the reconstruction workflow are outside this release.
